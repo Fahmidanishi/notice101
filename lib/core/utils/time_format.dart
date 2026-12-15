@@ -1,7 +1,5 @@
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/widgets.dart';
-
 
 String relativeTime(BuildContext context, DateTime t) {
   final lang = context.locale.languageCode;
@@ -15,9 +13,11 @@ String relativeTime(BuildContext context, DateTime t) {
     return 'time.min_ago'.tr(args: [nf.format(diff.inMinutes)]);
   }
 
-  final days = DateTime(now.year, now.month, now.day)
-      .difference(DateTime(t.year, t.month, t.day))
-      .inDays;
+  final days = DateTime(
+    now.year,
+    now.month,
+    now.day,
+  ).difference(DateTime(t.year, t.month, t.day)).inDays;
 
   if (days == 0) {
     return 'time.h_ago'.tr(args: [nf.format(diff.inHours)]);

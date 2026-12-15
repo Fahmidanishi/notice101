@@ -1,4 +1,3 @@
-
 class DebugSwitch {
   bool failNextLoad = false;
   bool failNextSave = false;
